@@ -378,5 +378,9 @@
   "Delete section and keep content?": "删除分区并将内容移至未分组？",
   "Category organization": "分类整理",
   "New collection section": "新建分区",
-  "Edit collection section": "编辑分区"
+  "Edit collection section": "编辑分区",
+  "Drag here": "拖到这里",
+  "Undo": "撤销",
+  "Moved to ": "已移到 ",
+  "Moved to": "已移到"
 }

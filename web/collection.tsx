@@ -45,7 +45,6 @@ export function RecordCard({
       className="record-card"
       dragLabel={name}
       tabIndex={sort ? 0 : undefined}
-      aria-label={sort ? name : undefined}
       {...sort}
       disabled={sort?.disabled || drop?.disabled}
       drop={drop}

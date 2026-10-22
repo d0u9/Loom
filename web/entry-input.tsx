@@ -30,6 +30,7 @@ export function EntryInput({
   const [error, setError] = useState("");
   const request = useRef<any>(null);
   const created = useRef<any>(null);
+  const failed = useRef<any>(undefined);
   const working = useRef(false);
   const host = useRef<HTMLDivElement>(null);
   async function submit(item?: any) {
@@ -37,6 +38,7 @@ export function EntryInput({
     working.current = true;
     setBusy(true);
     setError("");
+    failed.current = item;
     try {
       if (!item && store) {
         request.current ??= {
@@ -56,6 +58,7 @@ export function EntryInput({
       created.current = null;
       onPending(false);
       setName("");
+      setStore(false);
     } catch (e) {
       if (!created.current && e instanceof ApiError && e.status < 500) {
         request.current = null;
@@ -106,7 +109,7 @@ export function EntryInput({
       {error && (
         <div className="quick-error" role="alert">
           {error}{" "}
-          <Button disabled={busy} onClick={() => void submit()}>
+          <Button disabled={busy} onClick={() => void submit(failed.current)}>
             {t(localized["Retry save"])}
           </Button>
         </div>

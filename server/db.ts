@@ -150,8 +150,8 @@ CREATE TABLE ${kind}_layout(id INTEGER PRIMARY KEY CHECK(id=1),version INTEGER N
 INSERT INTO ${kind}_layout(id,version) VALUES(1,1);
 `;
 }
-export const categoryLayoutSchema = collectionLayoutSchema("category");
-export const templateLayoutSchema =
+const categoryLayoutSchema = collectionLayoutSchema("category");
+const templateLayoutSchema =
   collectionLayoutSchema("template") +
   `
 CREATE TRIGGER template_layout_insert AFTER INSERT ON documents WHEN NEW.kind='template' BEGIN

@@ -55,6 +55,9 @@ export const english: Record<string, string> = {
     "Filter items by name or pinyin",
   [localized["New item"]]: "New item",
   [localized["Retry save"]]: "Retry save",
+  [localized["Drag here"]]: "Drag here",
+  [localized["Undo"]]: "Undo",
+  [localized["Moved to"]]: "Moved to",
   [localized["Create and add"]]: "Create and add",
   [localized["This category has no items yet."]]:
     "This category has no items yet.",

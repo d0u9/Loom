@@ -7,6 +7,7 @@ export function SortableRow({
   onStep,
   drop,
   onNest,
+  accepts,
   dragLabel,
   as: Tag = "article",
   children,
@@ -22,6 +23,8 @@ export function SortableRow({
   drop?: { selector: string; onDrop: (target: HTMLElement) => void };
   /** Dropping on the lower half of a same-group row marked data-nest nests into it. */
   onNest?: (target: string) => void;
+  /** Selector limiting which sibling rows this row can land on. */
+  accepts?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
   const start = useRef<{ x: number; y: number; time: number } | null>(null);
@@ -42,7 +45,12 @@ export function SortableRow({
       const rows = (Array.from(parent.children) as HTMLElement[]).filter(
         (row) => {
           const box = row.getBoundingClientRect();
-          return row.dataset.sortId && x >= box.left && x <= box.right;
+          return (
+            row.dataset.sortId &&
+            (!accepts || row.matches(accepts)) &&
+            x >= box.left &&
+            x <= box.right
+          );
         },
       );
       target =
@@ -50,6 +58,7 @@ export function SortableRow({
     }
     return target &&
       target !== ref.current &&
+      (!accepts || target.matches(accepts)) &&
       target.parentElement === ref.current?.parentElement
       ? target
       : null;

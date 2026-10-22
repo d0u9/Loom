@@ -202,6 +202,15 @@ for (const kind of ["category", "template"] as const) {
       }),
     ).toBeEnabled();
     await expect(card(a.id)).toBeFocused();
+    // Moving up past its own heading ends the previous section.
+    const groupOrder = async () =>
+      (await layout())[field]
+        .filter((c: any) => c.sectionId === group.id)
+        .map((c: any) => c.id);
+    await expect.poll(groupOrder).toEqual([b.id, a.id]);
+    // Above a heading means the end of the previous section, as the line shows.
+    await drag(card(b.id), heading(second.id), false);
+    await expect.poll(groupOrder).toEqual([a.id, b.id]);
     await heading(second.id).focus();
     await heading(second.id).press("ArrowUp");
     await expect

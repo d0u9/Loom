@@ -1809,6 +1809,26 @@ body.sorting {
   border-bottom: 1px solid var(--line);
   font-size: var(--font-md);
 }
+.collection-section-heading .section-count,
+.collection-section-heading .section-hint {
+  color: var(--muted);
+  font-size: var(--font-xs);
+}
+.collection-undo {
+  position: fixed;
+  bottom: var(--space-5);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .collection-section-heading strong {
   flex: 1;
   min-width: 0;
